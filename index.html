@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COAST & CO. | Seafood & Bar — Fine Dining in Aundh, Pune</title>
+<meta name="description" content="Premium seafood dining and signature cocktails in Aundh, Pune. Experience coastal luxury at COAST & CO. Reserve your table today.">
+<meta name="keywords" content="Best Seafood Restaurant in Pune, Seafood Restaurant in Aundh, Fine Dining Seafood Pune, Premium Seafood Restaurant Pune">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0a1628;
+    --midnight: #060e1a;
+    --deep: #0d1f3c;
+    --teal: #0e7c6b;
+    --teal-light: #12a88f;
+    --teal-glow: rgba(14,124,107,0.3);
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-glow: rgba(201,168,76,0.25);
+    --ivory: #f5f0e8;
+    --ivory-muted: #d4cfc4;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --glass-hover: rgba(255,255,255,0.07);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{
+    background:var(--midnight);
+    color:var(--ivory);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+    cursor:default;
+  }
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:4px}
+  ::-webkit-scrollbar-track{background:var(--midnight)}
+  ::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:1.2rem 5%;
+    display:flex;align-items:center;justify-content:space-between;
+    transition:all .4s ease;
+    background:transparent;
+  }
+  nav.scrolled{
+    background:rgba(6,14,26,0.92);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--glass-border);
+    padding:.9rem 5%;
+  }
+  .nav-logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.3rem;font-weight:600;letter-spacing:.15em;
+    color:var(--ivory);text-decoration:none;
+    display:flex;flex-direction:column;align-items:flex-start;gap:0;
+  }
+  .nav-logo span{
+    font-family:'Jost',sans-serif;font-size:.55rem;font-weight:400;
+    letter-spacing:.35em;color:var(--gold);text-transform:uppercase;
+    margin-top:-2px;
+  }
+  .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+  .nav-links a{
+    font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ivory-muted);text-decoration:none;
+    transition:color .3s;font-weight:400;
+  }
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{
+    background:var(--teal);color:#fff;
+    padding:.55rem 1.4rem;
+    font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+    border:none;cursor:pointer;text-decoration:none;
+    transition:all .3s;font-family:'Jost',sans-serif;font-weight:400;
+    clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  }
+  .nav-cta:hover{background:var(--teal-light);transform:translateY(-1px)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+  .hamburger span{width:24px;height:1.5px;background:var(--ivory);transition:all .3s;display:block}
+  .mobile-menu{
+    display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+    background:rgba(6,14,26,0.98);backdrop-filter:blur(30px);
+    z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+  }
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{
+    font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--ivory);
+    text-decoration:none;letter-spacing:.1em;transition:color .3s;
+  }
+  .mobile-menu a:hover{color:var(--gold)}
+  .mobile-close{
+    position:absolute;top:1.5rem;right:5%;
+    background:none;border:none;cursor:pointer;
+    font-size:1.5rem;color:var(--ivory);
+  }
+
+  /* HERO */
+  #hero{
+    position:relative;height:100vh;min-height:600px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    overflow:hidden;text-align:center;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(14,124,107,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(13,31,60,0.8) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(6,14,26,0.3) 0%, rgba(6,14,26,0.7) 60%, var(--midnight) 100%);
+    z-index:1;
+  }
+  .hero-img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;
+  }
+  .hero-content{position:relative;z-index:2;padding:0 1.5rem;max-width:900px}
+  .hero-eyebrow{
+    font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.5em;
+    text-transform:uppercase;color:var(--gold);
+    margin-bottom:1.5rem;
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+  }
+  .hero-eyebrow::before,.hero-eyebrow::after{
+    content:'';width:40px;height:1px;background:var(--gold);opacity:.5;
+  }
+  .hero-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2.8rem,8vw,6.5rem);
+    font-weight:300;line-height:1.05;
+    color:var(--ivory);margin-bottom:1.5rem;
+    letter-spacing:-.01em;
+  }
+  .hero-title em{font-style:italic;color:var(--gold-light)}
+  .hero-sub{
+    font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--ivory-muted);margin-bottom:3rem;font-weight:300;
+  }
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{
+    background:var(--teal);color:#fff;
+    padding:.85rem 2.2rem;
+    font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+    border:none;cursor:pointer;text-decoration:none;
+    transition:all .35s;font-family:'Jost',sans-serif;font-weight:400;
+    clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+    display:inline-block;
+  }
+  .btn-primary:hover{background:var(--teal-light);transform:translateY(-2px);box-shadow:0 12px 30px var(--teal-glow)}
+  .btn-outline{
+    background:transparent;color:var(--ivory);
+    padding:.85rem 2.2rem;
+    font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+    border:1px solid rgba(255,255,255,0.3);cursor:pointer;text-decoration:none;
+    transition:all .35s;font-family:'Jost',sans-serif;font-weight:400;
+    display:inline-block;
+  }
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+  .scroll-indicator{
+    position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+    z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+    animation:float 2.5s ease-in-out infinite;
+  }
+  .scroll-indicator span{font-size:.6rem;letter-spacing:.3em;color:var(--ivory-muted);text-transform:uppercase}
+  .scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);margin-top:.3rem}
+  @keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+
+  /* WAVE */
+  .wave-divider{width:100%;overflow:hidden;line-height:0;margin-top:-2px}
+  .wave-divider svg{display:block;width:100%}
+
+  /* SECTIONS GENERAL */
+  section{padding:6rem 5%}
+  .section-eyebrow{
+    font-size:.68rem;letter-spacing:.45em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:1rem;font-weight:400;
+    display:flex;align-items:center;gap:1rem;
+  }
+  .section-eyebrow::before{content:'';width:30px;height:1px;background:var(--gold);opacity:.6}
+  .section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2rem,5vw,3.5rem);
+    font-weight:300;color:var(--ivory);line-height:1.1;
+    margin-bottom:1.2rem;
+  }
+  .section-title em{font-style:italic;color:var(--gold-light)}
+  .section-subtitle{
+    font-size:.9rem;color:var(--ivory-muted);line-height:1.9;
+    max-width:560px;font-weight:300;
+  }
+
+  /* ABOUT */
+  #about{background:var(--ocean)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .about-text{}
+  .about-visual{position:relative}
+  .about-img-wrap{
+    position:relative;
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .about-img-wrap::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,var(--teal-glow) 0%,transparent 60%,var(--gold-glow) 100%);
+    z-index:1;mix-blend-mode:screen;
+  }
+  .about-img{width:100%;height:520px;object-fit:cover;display:block;filter:saturate(0.85) contrast(1.05)}
+  .about-frame{
+    position:absolute;top:-15px;left:-15px;right:15px;bottom:15px;
+    border:1px solid var(--gold);opacity:.25;border-radius:2px;pointer-events:none;
+  }
+  .feature-cards{
+    display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem;
+  }
+  .feature-card{
+    background:var(--glass);border:1px solid var(--glass-border);
+    padding:1rem 1.2rem;border-radius:2px;
+    transition:all .35s;
+    display:flex;align-items:flex-start;gap:.8rem;
+  }
+  .feature-card:hover{background:var(--glass-hover);border-color:rgba(201,168,76,0.2);transform:translateY(-2px)}
+  .feature-icon{
+    width:32px;height:32px;min-width:32px;
+    border-radius:50%;background:rgba(14,124,107,0.2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;color:var(--teal-light);
+  }
+  .feature-title{font-size:.8rem;letter-spacing:.08em;color:var(--ivory);font-weight:400;margin-bottom:.15rem}
+  .feature-desc{font-size:.72rem;color:var(--ivory-muted);line-height:1.5}
+  .about-stats{display:flex;gap:2.5rem;margin-top:2.5rem}
+  .stat-item{text-align:left}
+  .stat-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.8rem;font-weight:300;color:var(--gold-light);line-height:1;
+  }
+  .stat-label{font-size:.7rem;letter-spacing:.2em;color:var(--ivory-muted);text-transform:uppercase;margin-top:.3rem}
+
+  /* GALLERY */
+  #gallery{background:var(--midnight)}
+  .gallery-intro{max-width:600px;margin-bottom:3rem}
+  .masonry-grid{
+    columns:3;column-gap:12px;
+  }
+  .masonry-item{
+    break-inside:avoid;margin-bottom:12px;
+    position:relative;overflow:hidden;border-radius:2px;
+    cursor:pointer;
+  }
+  .masonry-item img{
+    width:100%;display:block;
+    transition:transform .6s ease;
+    filter:saturate(0.8) contrast(1.1);
+  }
+  .masonry-item:hover img{transform:scale(1.06);filter:saturate(1) contrast(1.1)}
+  .masonry-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(6,14,26,0.8) 0%,transparent 50%);
+    opacity:0;transition:opacity .4s;
+    display:flex;align-items:flex-end;padding:1rem;
+  }
+  .masonry-item:hover .masonry-overlay{opacity:1}
+  .masonry-label{
+    font-size:.72rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;font-weight:400;
+  }
+  /* Lightbox */
+  .lightbox{
+    display:none;position:fixed;inset:0;z-index:2000;
+    background:rgba(6,14,26,0.96);
+    align-items:center;justify-content:center;
+    backdrop-filter:blur(20px);
+  }
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:2px}
+  .lightbox-close{
+    position:absolute;top:1.5rem;right:2rem;
+    background:none;border:none;cursor:pointer;
+    font-size:2rem;color:var(--ivory);opacity:.6;
+    transition:opacity .3s;
+  }
+  .lightbox-close:hover{opacity:1}
+
+  /* REVIEWS */
+  #reviews{background:var(--ocean);overflow:hidden}
+  .reviews-header{text-align:center;margin-bottom:4rem}
+  .rating-display{
+    display:inline-flex;align-items:center;gap:1rem;
+    background:var(--glass);border:1px solid var(--glass-border);
+    padding:.8rem 2rem;margin-top:1.5rem;
+    clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  }
+  .rating-stars{color:var(--gold);font-size:1.2rem;letter-spacing:2px}
+  .rating-text{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-light)}
+  .rating-count{font-size:.75rem;color:var(--ivory-muted);letter-spacing:.15em}
+  .reviews-track-wrap{
+    overflow:hidden;
+    margin:0 -5%;
+  }
+  .reviews-row{
+    display:flex;gap:1.2rem;
+    margin-bottom:1.2rem;
+    width:max-content;
+  }
+  .reviews-row:nth-child(odd){animation:scrollLeft 40s linear infinite}
+  .reviews-row:nth-child(even){animation:scrollRight 48s linear infinite}
+  .reviews-row:hover{animation-play-state:paused}
+  @keyframes scrollLeft{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  @keyframes scrollRight{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+  .review-card{
+    width:280px;min-width:280px;
+    background:var(--glass);border:1px solid var(--glass-border);
+    border-radius:4px;overflow:hidden;
+    transition:border-color .3s;
+  }
+  .review-card:hover{border-color:rgba(201,168,76,0.3)}
+  .review-card-img{
+    width:100%;height:190px;object-fit:cover;
+    filter:saturate(0.75) contrast(1.1);
+    transition:filter .4s;
+  }
+  .review-card:hover .review-card-img{filter:saturate(1) contrast(1.1)}
+  .review-card-body{padding:1.1rem}
+  .review-stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;margin-bottom:.6rem}
+  .review-text{
+    font-size:.8rem;color:var(--ivory-muted);line-height:1.7;
+    font-style:italic;margin-bottom:.8rem;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .review-meta{display:flex;justify-content:space-between;align-items:center}
+  .review-name{font-size:.72rem;color:var(--ivory);letter-spacing:.1em;font-weight:400}
+  .review-date{font-size:.65rem;color:var(--teal-light);letter-spacing:.08em}
+
+  /* WHY US */
+  #why{background:var(--midnight)}
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.2rem;margin-top:3rem;
+  }
+  .why-card{
+    background:var(--glass);border:1px solid var(--glass-border);
+    padding:2rem 1.5rem;border-radius:2px;
+    text-align:center;
+    transition:all .35s;position:relative;overflow:hidden;
+  }
+  .why-card::before{
+    content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--teal),transparent);
+    transform:scaleX(0);transition:transform .4s;
+  }
+  .why-card:hover{background:var(--glass-hover);transform:translateY(-4px);border-color:rgba(14,124,107,0.25)}
+  .why-card:hover::before{transform:scaleX(1)}
+  .why-icon{
+    font-size:2rem;margin-bottom:1rem;
+    display:block;
+    filter:drop-shadow(0 0 12px var(--teal-glow));
+  }
+  .why-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.15rem;font-weight:400;color:var(--ivory);
+    margin-bottom:.5rem;letter-spacing:.05em;
+  }
+  .why-desc{font-size:.78rem;color:var(--ivory-muted);line-height:1.7}
+
+  /* RESERVATION */
+  #reserve{
+    background:
+      radial-gradient(ellipse at 30% 50%,rgba(14,124,107,0.12) 0%,transparent 60%),
+      var(--deep);
+  }
+  .reserve-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+  .reserve-info{}
+  .reserve-panel{
+    background:var(--glass);border:1px solid var(--glass-border);
+    padding:2.5rem;border-radius:2px;
+    backdrop-filter:blur(20px);
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-group{margin-bottom:1.2rem}
+  .form-group label{
+    display:block;font-size:.7rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ivory-muted);
+    margin-bottom:.5rem;font-weight:400;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea{
+    width:100%;background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.1);
+    color:var(--ivory);padding:.75rem 1rem;
+    font-family:'Jost',sans-serif;font-size:.85rem;font-weight:300;
+    outline:none;border-radius:2px;
+    transition:border-color .3s;
+    -webkit-appearance:none;
+  }
+  .form-group select option{background:var(--deep);color:var(--ivory)}
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus{border-color:var(--teal)}
+  .form-group input::placeholder,
+  .form-group textarea::placeholder{color:rgba(212,207,196,0.35)}
+  .form-group textarea{resize:vertical;min-height:90px}
+  .form-btns{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+  .btn-wa{
+    background:transparent;
+    border:1px solid rgba(37,211,102,0.4);
+    color:#25d366;
+    padding:.85rem 1.8rem;
+    font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;
+    cursor:pointer;font-family:'Jost',sans-serif;font-weight:400;
+    transition:all .3s;display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;
+    border-radius:2px;
+  }
+  .btn-wa:hover{background:rgba(37,211,102,0.08);transform:translateY(-2px)}
+  .reserve-perks{margin-top:2.5rem;display:flex;flex-direction:column;gap:.8rem}
+  .perk-item{
+    display:flex;align-items:center;gap:.75rem;
+    font-size:.8rem;color:var(--ivory-muted);
+  }
+  .perk-dot{width:6px;height:6px;background:var(--teal-light);border-radius:50%;min-width:6px}
+
+  /* INSTAGRAM */
+  #instagram{background:var(--ocean)}
+  .insta-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;margin-top:2.5rem;
+  }
+  .insta-item{
+    aspect-ratio:1;overflow:hidden;border-radius:2px;
+    position:relative;cursor:pointer;
+  }
+  .insta-item img{
+    width:100%;height:100%;object-fit:cover;
+    transition:all .5s ease;
+    filter:saturate(0.7);
+  }
+  .insta-overlay{
+    position:absolute;inset:0;
+    background:rgba(6,14,26,0.7);
+    display:flex;align-items:center;justify-content:center;gap:.8rem;
+    opacity:0;transition:all .4s;
+    backdrop-filter:blur(4px);
+  }
+  .insta-item:hover .insta-overlay{opacity:1}
+  .insta-item:hover img{transform:scale(1.08);filter:saturate(1)}
+  .insta-icon{font-size:1.3rem;color:var(--ivory)}
+
+  /* LOCATION */
+  #location{background:var(--midnight)}
+  .location-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+  .map-wrap{
+    border-radius:2px;overflow:hidden;
+    border:1px solid var(--glass-border);
+    height:380px;position:relative;
+  }
+  .map-wrap iframe{width:100%;height:100%;border:none;filter:invert(.9) hue-rotate(180deg) saturate(0.4) brightness(0.85)}
+  .location-details{display:flex;flex-direction:column;gap:1.5rem}
+  .location-item{
+    display:flex;gap:1rem;align-items:flex-start;
+    padding-bottom:1.5rem;
+    border-bottom:1px solid var(--glass-border);
+  }
+  .location-item:last-child{border-bottom:none;padding-bottom:0}
+  .location-icon{
+    width:40px;height:40px;min-width:40px;
+    border:1px solid rgba(14,124,107,0.3);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;color:var(--teal-light);
+    border-radius:50%;
+  }
+  .location-text h4{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;font-weight:400}
+  .location-text p{font-size:.85rem;color:var(--ivory-muted);line-height:1.7}
+  .location-text a{color:var(--teal-light);text-decoration:none}
+  .location-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem}
+  .btn-sm{
+    padding:.5rem 1.2rem;font-size:.7rem;letter-spacing:.15em;
+    text-transform:uppercase;cursor:pointer;
+    font-family:'Jost',sans-serif;font-weight:400;
+    transition:all .3s;text-decoration:none;display:inline-block;
+    border-radius:2px;
+  }
+  .btn-sm-primary{background:var(--teal);color:#fff;border:1px solid var(--teal)}
+  .btn-sm-primary:hover{background:var(--teal-light)}
+  .btn-sm-outline{background:transparent;color:var(--ivory-muted);border:1px solid var(--glass-border)}
+  .btn-sm-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* FOOTER */
+  footer{
+    background:var(--midnight);
+    border-top:1px solid var(--glass-border);
+    padding:4rem 5% 2rem;
+  }
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+  .footer-brand .footer-logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;font-weight:600;letter-spacing:.15em;
+    color:var(--ivory);display:block;margin-bottom:.3rem;
+  }
+  .footer-brand .footer-tagline{
+    font-size:.65rem;letter-spacing:.35em;color:var(--gold);
+    text-transform:uppercase;margin-bottom:1.2rem;
+  }
+  .footer-brand p{font-size:.82rem;color:var(--ivory-muted);line-height:1.8}
+  .footer-social{display:flex;gap:.8rem;margin-top:1.5rem}
+  .social-link{
+    width:36px;height:36px;border:1px solid var(--glass-border);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ivory-muted);text-decoration:none;font-size:.9rem;
+    transition:all .3s;border-radius:50%;
+  }
+  .social-link:hover{border-color:var(--teal);color:var(--teal-light);background:rgba(14,124,107,0.1)}
+  .footer-col h4{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;font-weight:400}
+  .footer-col ul{list-style:none}
+  .footer-col ul li{margin-bottom:.6rem}
+  .footer-col ul li a{font-size:.82rem;color:var(--ivory-muted);text-decoration:none;transition:color .3s}
+  .footer-col ul li a:hover{color:var(--ivory)}
+  .footer-bottom{
+    border-top:1px solid var(--glass-border);
+    padding-top:1.5rem;
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:1rem;
+  }
+  .footer-bottom p{font-size:.72rem;color:var(--ivory-muted);opacity:.6;letter-spacing:.05em}
+
+  /* WHATSAPP FLOAT */
+  .wa-float{
+    position:fixed;bottom:2rem;right:2rem;z-index:900;
+    width:56px;height:56px;
+    background:linear-gradient(135deg,#25d366,#128c7e);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;text-decoration:none;
+    box-shadow:0 8px 25px rgba(37,211,102,0.35);
+    transition:all .3s;
+    animation:pulse-wa 3s ease-in-out infinite;
+  }
+  .wa-float:hover{transform:scale(1.1);box-shadow:0 12px 35px rgba(37,211,102,0.5)}
+  @keyframes pulse-wa{0%,100%{box-shadow:0 8px 25px rgba(37,211,102,0.35)}50%{box-shadow:0 8px 35px rgba(37,211,102,0.55),0 0 0 8px rgba(37,211,102,0.08)}}
+  .wa-float svg{width:28px;height:28px;fill:#fff}
+
+  /* ANIMATE ON SCROLL */
+  .aos{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .aos.in{opacity:1;transform:translateY(0)}
+  .aos-delay-1{transition-delay:.1s}
+  .aos-delay-2{transition-delay:.2s}
+  .aos-delay-3{transition-delay:.3s}
+  .aos-delay-4{transition-delay:.4s}
+
+  /* GOLD DIVIDER */
+  .gold-divider{
+    width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    margin:1.5rem 0;
+  }
+
+  /* MOBILE */
+  @media(max-width:900px){
+    .about-grid{grid-template-columns:1fr;gap:3rem}
+    .about-img{height:320px}
+    .about-frame{display:none}
+    .masonry-grid{columns:2}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .reserve-grid{grid-template-columns:1fr;gap:2.5rem}
+    .insta-grid{grid-template-columns:repeat(3,1fr)}
+    .location-grid{grid-template-columns:1fr;gap:2.5rem}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+    .nav-links,.nav-cta{display:none}
+    .hamburger{display:flex}
+  }
+  @media(max-width:600px){
+    section{padding:4rem 5%}
+    .hero-btns{flex-direction:column;align-items:center}
+    .masonry-grid{columns:2;column-gap:8px}
+    .masonry-item{margin-bottom:8px}
+    .why-grid{grid-template-columns:1fr}
+    .feature-cards{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .insta-grid{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr}
+    .about-stats{gap:1.5rem;flex-wrap:wrap}
+    .reviews-row{gap:.8rem}
+    .review-card{width:240px;min-width:240px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">COAST & CO.<span>Seafood & Bar · Pune</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <a href="#reserve" class="nav-cta">Reserve Table</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#gallery" onclick="closeMob()">Gallery</a>
+  <a href="#reviews" onclick="closeMob()">Reviews</a>
+  <a href="#why" onclick="closeMob()">Experience</a>
+  <a href="#reserve" onclick="closeMob()">Reserve</a>
+  <a href="#location" onclick="closeMob()">Location</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80" alt="Coast & Co. fine dining" loading="eager">
+  <div class="hero-bg"></div>
+
+  <!-- Ocean wave SVG animation -->
+  <svg style="position:absolute;bottom:0;left:0;width:100%;z-index:1;opacity:.35" viewBox="0 0 1440 80" preserveAspectRatio="none">
+    <path fill="#0e7c6b">
+      <animate attributeName="d" dur="6s" repeatCount="indefinite"
+        values="M0,40 C180,10 360,70 540,40 C720,10 900,70 1080,40 C1260,10 1380,55 1440,40 L1440,80 L0,80 Z;
+                M0,50 C200,20 380,75 560,45 C740,15 920,65 1100,45 C1280,25 1380,60 1440,50 L1440,80 L0,80 Z;
+                M0,40 C180,10 360,70 540,40 C720,10 900,70 1080,40 C1260,10 1380,55 1440,40 L1440,80 L0,80 Z"/>
+    </path>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow aos">Aundh, Pune · Est. Premium Dining</div>
+    <h1 class="hero-title aos aos-delay-1">
+      Where The Ocean<br><em>Meets Fine Dining</em>
+    </h1>
+    <p class="hero-sub aos aos-delay-2">Fresh Seafood &nbsp;·&nbsp; Signature Cocktails &nbsp;·&nbsp; Coastal Luxury</p>
+    <div class="hero-btns aos aos-delay-3">
+      <a href="#reserve" class="btn-primary">Reserve Your Table</a>
+      <a href="tel:+918308309966" class="btn-outline">📞 Call Now</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual aos">
+      <div class="about-img-wrap">
+        <div class="about-frame"></div>
+        <img class="about-img" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=80" alt="Elegant seafood dining at Coast & Co.">
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-eyebrow aos">Our Story</div>
+      <h2 class="section-title aos">Crafted For<br><em>Seafood Lovers</em></h2>
+      <div class="gold-divider aos"></div>
+      <p class="section-subtitle aos">At COAST & CO., we bring the ocean's finest to your table. Every dish is a celebration of premium seafood — sourced fresh, prepared with precision, and served in an ambiance that transports you to a world of coastal elegance.</p>
+      <p class="section-subtitle aos" style="margin-top:.8rem">From intimate date nights to grand corporate celebrations, our warm hospitality and refined interiors make every visit an occasion worth remembering.</p>
+
+      <div class="feature-cards">
+        <div class="feature-card aos aos-delay-1">
+          <div class="feature-icon">🦞</div>
+          <div><div class="feature-title">Fresh Seafood</div><div class="feature-desc">Daily sourced catch, expertly prepared</div></div>
+        </div>
+        <div class="feature-card aos aos-delay-2">
+          <div class="feature-icon">🍸</div>
+          <div><div class="feature-title">Signature Cocktails</div><div class="feature-desc">Ocean-inspired handcrafted blends</div></div>
+        </div>
+        <div class="feature-card aos aos-delay-3">
+          <div class="feature-icon">✨</div>
+          <div><div class="feature-title">Elegant Ambiance</div><div class="feature-desc">Immersive coastal luxury interiors</div></div>
+        </div>
+        <div class="feature-card aos aos-delay-4">
+          <div class="feature-icon">👑</div>
+          <div><div class="feature-title">Private Events</div><div class="feature-desc">Corporate dining & celebrations</div></div>
+        </div>
+        <div class="feature-card aos aos-delay-1">
+          <div class="feature-icon">💑</div>
+          <div><div class="feature-title">Date Nights</div><div class="feature-desc">Romantic settings for two</div></div>
+        </div>
+        <div class="feature-card aos aos-delay-2">
+          <div class="feature-icon">🏠</div>
+          <div><div class="feature-title">Family Gatherings</div><div class="feature-desc">Spacious warm family dining</div></div>
+        </div>
+      </div>
+
+      <div class="about-stats aos">
+        <div class="stat-item">
+          <div class="stat-num">4.6★</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">994+</div>
+          <div class="stat-label">Happy Reviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">₹2k+</div>
+          <div class="stat-label">Avg. Per Person</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-intro">
+    <div class="section-eyebrow aos">Visual Experience</div>
+    <h2 class="section-title aos">A Feast For<br><em>The Eyes</em></h2>
+    <p class="section-subtitle aos">Every plate tells a story of the sea. Discover our culinary artistry through the lens of coastal indulgence.</p>
+  </div>
+
+  <div class="masonry-grid aos">
+    <div class="masonry-item" onclick="openLight(this)">
+      <img src="https://images.unsplash.com/photo-1534482421-64566f976cfa?w=600&q=80" alt="Lobster platter">
+      <div class="masonry-overlay"><span class="masonry-label">Lobster Thermidor</span></div>
+    </div>
+    <div class="masonry-item" onclick="openLight(this)">
+      <img src="https://images.unsplash.com/photo-1559742811-822873691df8?w=600&q=80" alt="Signature cocktails">
+      <div class="masonry-overlay"><span class="masonry-label">Signature Cocktail</span></div>
+    </div>
+    <div class="masonry-item" onclick="openLight(this)">
+      <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80" alt="Fresh seafood spread">
+      <div class="masonry-overlay"><span class="masonry-label">Fresh Catch</span></div>
+    </div>
+    <div class="masonry-item" onclick="openLight(this)">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Grilled fish">
+      <div class="masonry-overlay"><span class="masonry-label">Grilled Perfection</span></div>
+    </div>
+    <div class="masonry-item" onclick="openLight(this)">
+      <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&q=80" alt="Restaurant interior">
+      <div class="masonry-overlay"><span class="masonry-label">Our Ambiance</span></div>
+    </div>
+    <div class="masonry-item" onclick="openLight(this)">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Fine dining plate">
+      <div class="masonry-overlay"><span class="masonry-label">Artistic Plating</span></div>
+    </div>
+    <div class="masonry-item" onclick="openLight(this)">
+      <img src="https://images.unsplash.com/photo-1560717845-968823efbee1?w=600&q=80" alt="Crab dish">
+      <div class="masonry-overlay"><span class="masonry-label">Crab Masala</span></div>
+    </div>
+    <div class="masonry-item" onclick="openLight(this)">
+      <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Bar cocktails">
+      <div class="masonry-overlay"><span class="masonry-label">Coastal Cocktails</span></div>
+    </div>
+    <div class="masonry-item" onclick="openLight(this)">
+      <img src="https://images.unsplash.com/photo-1612240498936-65f5101365d2?w=600&q=80" alt="Seafood platter">
+      <div class="masonry-overlay"><span class="masonry-label">Grand Platter</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLight()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:1rem">
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.6;display:block"></span>
+      Guest Experiences
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.6;display:block"></span>
+    </div>
+    <h2 class="section-title aos">Loved By<br><em>Seafood Enthusiasts</em></h2>
+    <div class="rating-display aos">
+      <span class="rating-stars">★★★★★</span>
+      <span class="rating-text">4.6</span>
+      <span class="rating-count">994+ Happy Reviews · Google Verified</span>
+    </div>
+  </div>
+
+  <div class="reviews-track-wrap" id="reviewsTrack">
+    <!-- Row 1 -->
+    <div class="reviews-row" id="row1"></div>
+    <!-- Row 2 -->
+    <div class="reviews-row" id="row2"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="text-align:center;max-width:600px;margin:0 auto 1rem;">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:1rem">
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.6;display:block"></span>
+      The Difference
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.6;display:block"></span>
+    </div>
+    <h2 class="section-title aos">Why Guests<br><em>Choose Us</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card aos aos-delay-1">
+      <span class="why-icon">🦀</span>
+      <div class="why-title">Fresh Seafood</div>
+      <p class="why-desc">Daily-sourced premium catch, never frozen. Every bite tastes like the ocean.</p>
+    </div>
+    <div class="why-card aos aos-delay-2">
+      <span class="why-icon">👨‍🍳</span>
+      <div class="why-title">Expert Chefs</div>
+      <p class="why-desc">Culinary masters with years of coastal cuisine expertise.</p>
+    </div>
+    <div class="why-card aos aos-delay-3">
+      <span class="why-icon">🍹</span>
+      <div class="why-title">Premium Cocktails</div>
+      <p class="why-desc">Ocean-inspired signature cocktails crafted by award-winning mixologists.</p>
+    </div>
+    <div class="why-card aos aos-delay-1">
+      <span class="why-icon">🌊</span>
+      <div class="why-title">Cozy Ambiance</div>
+      <p class="why-desc">Immersive coastal atmosphere that transports you to the shoreline.</p>
+    </div>
+    <div class="why-card aos aos-delay-2">
+      <span class="why-icon">🕯️</span>
+      <div class="why-title">Elegant Interiors</div>
+      <p class="why-desc">Thoughtfully designed spaces for memorable, intimate dining.</p>
+    </div>
+    <div class="why-card aos aos-delay-3">
+      <span class="why-icon">💼</span>
+      <div class="why-title">Corporate Dining</div>
+      <p class="why-desc">Private setups for business meetings and corporate celebrations.</p>
+    </div>
+    <div class="why-card aos aos-delay-1">
+      <span class="why-icon">🎂</span>
+      <div class="why-title">Private Celebrations</div>
+      <p class="why-desc">Birthdays, anniversaries — we make every occasion extraordinary.</p>
+    </div>
+    <div class="why-card aos aos-delay-2">
+      <span class="why-icon">👨‍👩‍👧</span>
+      <div class="why-title">Family Gatherings</div>
+      <p class="why-desc">Warm, spacious dining for the whole family to enjoy together.</p>
+    </div>
+    <div class="why-card aos aos-delay-3">
+      <span class="why-icon">⭐</span>
+      <div class="why-title">Friendly Staff</div>
+      <p class="why-desc">Attentive hospitality that makes you feel truly welcome from arrival.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reserve">
+  <div class="reserve-grid">
+    <div class="reserve-info">
+      <div class="section-eyebrow aos">Book A Table</div>
+      <h2 class="section-title aos">Reserve Your<br><em>Experience</em></h2>
+      <div class="gold-divider aos"></div>
+      <p class="section-subtitle aos">Secure your table at Pune's finest coastal dining destination. We recommend reservations for the best experience, especially on weekends.</p>
+      <div class="reserve-perks aos">
+        <div class="perk-item"><div class="perk-dot"></div>Complimentary welcome mocktail for reservations</div>
+        <div class="perk-item"><div class="perk-dot"></div>Special setup for celebrations on request</div>
+        <div class="perk-item"><div class="perk-dot"></div>Private dining available for groups of 10+</div>
+        <div class="perk-item"><div class="perk-dot"></div>Valet parking available on premises</div>
+        <div class="perk-item"><div class="perk-dot"></div>Open daily · Lunch & Dinner sittings</div>
+      </div>
+    </div>
+    <div class="reserve-panel aos">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your Name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <select>
+            <option value="">Select Time</option>
+            <option>12:00 PM</option>
+            <option>12:30 PM</option>
+            <option>1:00 PM</option>
+            <option>1:30 PM</option>
+            <option>7:00 PM</option>
+            <option>7:30 PM</option>
+            <option>8:00 PM</option>
+            <option>8:30 PM</option>
+            <option>9:00 PM</option>
+            <option>9:30 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Number of Guests</label>
+        <select>
+          <option value="">Select Guests</option>
+          <option>1 Guest</option>
+          <option>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4 Guests</option>
+          <option>5–8 Guests</option>
+          <option>9–15 Guests</option>
+          <option>16+ Guests</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Special Requests</label>
+        <textarea placeholder="Occasion, dietary requirements, seating preference…"></textarea>
+      </div>
+      <div class="form-btns">
+        <button class="btn-primary" style="clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);padding:.85rem 1.8rem">Reserve Table</button>
+        <a href="https://wa.me/918308309966?text=Hi%2C%20I%20would%20like%20to%20reserve%20a%20table%20at%20COAST%20%26%20CO." class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.124 1.528 5.856L0 24l6.335-1.508A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.796 9.796 0 01-5.013-1.379l-.36-.213-3.76.895.952-3.67-.235-.378A9.793 9.793 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div style="text-align:center;max-width:500px;margin:0 auto">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:1rem">
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.6;display:block"></span>
+      Social
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.6;display:block"></span>
+    </div>
+    <h2 class="section-title aos">Follow Our<br><em>Journey</em></h2>
+    <p class="section-subtitle aos" style="margin:0 auto 2.5rem">@coastandco.pune — Live the coastal life with us. Tag us in your dining moments.</p>
+  </div>
+  <div class="insta-grid">
+    <div class="insta-item">
+      <img src="https://images.unsplash.com/photo-1530469912745-a215c6b256ea?w=400&q=80" alt="Coast & Co. Instagram">
+      <div class="insta-overlay"><span class="insta-icon">📷</span><span class="insta-icon">❤️</span></div>
+    </div>
+    <div class="insta-item">
+      <img src="https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=400&q=80" alt="Cocktail">
+      <div class="insta-overlay"><span class="insta-icon">📷</span><span class="insta-icon">❤️</span></div>
+    </div>
+    <div class="insta-item">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" alt="Restaurant interior">
+      <div class="insta-overlay"><span class="insta-icon">📷</span><span class="insta-icon">❤️</span></div>
+    </div>
+    <div class="insta-item">
+      <img src="https://images.unsplash.com/photo-1484723091739-30990058462c?w=400&q=80" alt="Food plating">
+      <div class="insta-overlay"><span class="insta-icon">📷</span><span class="insta-icon">❤️</span></div>
+    </div>
+    <div class="insta-item">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Seafood">
+      <div class="insta-overlay"><span class="insta-icon">📷</span><span class="insta-icon">❤️</span></div>
+    </div>
+    <div class="insta-item">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Dining table">
+      <div class="insta-overlay"><span class="insta-icon">📷</span><span class="insta-icon">❤️</span></div>
+    </div>
+    <div class="insta-item">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80" alt="Chef preparing">
+      <div class="insta-overlay"><span class="insta-icon">📷</span><span class="insta-icon">❤️</span></div>
+    </div>
+    <div class="insta-item">
+      <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Cocktail bar">
+      <div class="insta-overlay"><span class="insta-icon">📷</span><span class="insta-icon">❤️</span></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem">
+    <a href="https://instagram.com" target="_blank" class="btn-outline" style="display:inline-block">Follow on Instagram</a>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-eyebrow aos">Find Us</div>
+  <h2 class="section-title aos">Visit <em>Us</em></h2>
+  <div class="gold-divider aos"></div>
+  <div class="location-grid" style="margin-top:3rem">
+    <div>
+      <div class="location-details">
+        <div class="location-item aos">
+          <div class="location-icon">📍</div>
+          <div class="location-text">
+            <h4>Address</h4>
+            <p>Parihar Chowk, DP Rd,<br>Opp. Pubmatic, Near Westend Mall,<br>Aundh, Pune, Maharashtra 411027</p>
+            <div class="location-btns">
+              <a href="https://maps.google.com/?q=Coast+and+Co+Seafood+Bar+Aundh+Pune" target="_blank" class="btn-sm btn-sm-primary">Get Directions</a>
+            </div>
+          </div>
+        </div>
+        <div class="location-item aos aos-delay-1">
+          <div class="location-icon">📞</div>
+          <div class="location-text">
+            <h4>Reservations</h4>
+            <p><a href="tel:+918308309966">+91 83083 09966</a></p>
+            <div class="location-btns">
+              <a href="tel:+918308309966" class="btn-sm btn-sm-primary">Call Now</a>
+              <a href="https://wa.me/918308309966" target="_blank" class="btn-sm btn-sm-outline">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+        <div class="location-item aos aos-delay-2">
+          <div class="location-icon">🕐</div>
+          <div class="location-text">
+            <h4>Hours</h4>
+            <p>Lunch: 12:00 PM – 3:30 PM<br>Dinner: 7:00 PM – 11:30 PM<br>Open All Days</p>
+          </div>
+        </div>
+        <div class="location-item aos aos-delay-3">
+          <div class="location-icon">🍽️</div>
+          <div class="location-text">
+            <h4>Dining Options</h4>
+            <p>Dine-In &nbsp;·&nbsp; Takeaway &nbsp;·&nbsp; Delivery</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap aos">
+      <iframe
+        src="https://maps.google.com/maps?q=Parihar+Chowk+DP+Rd+Aundh+Pune+Maharashtra+411027&output=embed"
+        allowfullscreen loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">COAST & CO.</span>
+      <span class="footer-tagline">Seafood & Bar · Aundh, Pune</span>
+      <p>Where the finest seafood meets coastal elegance. A destination dining experience that celebrates the ocean's bounty with signature cocktails and warm hospitality.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Instagram">📷</a>
+        <a href="https://facebook.com" target="_blank" class="social-link" aria-label="Facebook">👤</a>
+        <a href="https://wa.me/918308309966" target="_blank" class="social-link" aria-label="WhatsApp">💬</a>
+        <a href="tel:+918308309966" class="social-link" aria-label="Call">📞</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#why">Experience</a></li>
+        <li><a href="#reserve">Reserve Table</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Dining</h4>
+      <ul>
+        <li><a href="#">Seafood Menu</a></li>
+        <li><a href="#">Cocktail Bar</a></li>
+        <li><a href="#">Private Dining</a></li>
+        <li><a href="#">Corporate Events</a></li>
+        <li><a href="#">Takeaway</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+918308309966">+91 83083 09966</a></li>
+        <li><a href="https://maps.google.com/?q=Coast+Co+Aundh+Pune" target="_blank">Aundh, Pune 411027</a></li>
+        <li><a href="#reserve">Make a Reservation</a></li>
+        <li><a href="https://wa.me/918308309966" target="_blank">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 COAST & CO. | Seafood & Bar, Aundh, Pune. All rights reserved.</p>
+    <p>Best Seafood Restaurant in Pune · Fine Dining Aundh</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/918308309966?text=Hi%2C%20I'd%20like%20to%20reserve%20a%20table%20at%20COAST%20%26%20CO." 
+   class="wa-float" target="_blank" aria-label="WhatsApp Reservation">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.124 1.528 5.856L0 24l6.335-1.508A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.796 9.796 0 01-5.013-1.379l-.36-.213-3.76.895.952-3.67-.235-.378A9.793 9.793 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+</a>
+
+<script>
+// NAV scroll behavior
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('mobileClose').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.remove('open');
+});
+function closeMob() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// AOS - Animate on scroll
+const aosEls = document.querySelectorAll('.aos');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+aosEls.forEach(el => obs.observe(el));
+
+// LIGHTBOX
+function openLight(item) {
+  const img = item.querySelector('img');
+  document.getElementById('lightboxImg').src = img.src.replace('w=600','w=1200');
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLight() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', e => {
+  if(e.target === e.currentTarget) closeLight();
+});
+
+// REVIEWS DATA
+const reviewData = [
+  { img:'https://images.unsplash.com/photo-1534482421-64566f976cfa?w=400&q=80', text:'Beautifully decorated with a cozy atmosphere. The seafood was incredibly fresh and the cocktails were sublime.', name:'Priya Sharma', date:'March 2025' },
+  { img:'https://images.unsplash.com/photo-1559742811-822873691df8?w=400&q=80', text:'Excellent staff and amazing food quality. The lobster was cooked to absolute perfection. Definitely visiting again!', name:'Rahul Mehta', date:'February 2025' },
+  { img:'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&q=80', text:'One of the best seafood dining experiences in Pune. The ambiance is top-notch and food quality is exceptional.', name:'Anjali Desai', date:'January 2025' },
+  { img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80', text:'Perfect place for family dinners and special occasions. Service was warm and attentive throughout.', name:'Vikram Kulkarni', date:'March 2025' },
+  { img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80', text:'Good quality food, calm ambiance and outstanding service. The cocktail menu is inventive and delicious.', name:'Neha Joshi', date:'April 2025' },
+  { img:'https://images.unsplash.com/photo-1560717845-968823efbee1?w=400&q=80', text:'Fresh seafood and signature cocktails made our anniversary evening truly memorable. Highly recommend!', name:'Suresh Patil', date:'February 2025' },
+  { img:'https://images.unsplash.com/photo-1612240498936-65f5101365d2?w=400&q=80', text:'The crab preparation is absolutely divine. Ambiance is premium and staff makes you feel like royalty.', name:'Kavita Nair', date:'March 2025' },
+  { img:'https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=400&q=80', text:'Visited for a corporate dinner — the private setup was impeccable. A truly world-class dining experience.', name:'Amit Thakur', date:'January 2025' },
+];
+
+function buildCard(r) {
+  return `<div class="review-card">
+    <img class="review-card-img" src="${r.img}" alt="Review by ${r.name}" loading="lazy">
+    <div class="review-card-body">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"${r.text}"</p>
+      <div class="review-meta">
+        <span class="review-name">${r.name}</span>
+        <span class="review-date">${r.date}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Build rows with duplicated cards for infinite loop
+const rows = [document.getElementById('row1'), document.getElementById('row2')];
+[...reviewData, ...reviewData.slice(0,4)].forEach((r,i) => {
+  rows[0].innerHTML += buildCard(r);
+});
+[...reviewData.slice(4), ...reviewData, ...reviewData.slice(0,2)].forEach((r,i) => {
+  rows[1].innerHTML += buildCard(r);
+});
+// Duplicate for seamless loop
+rows.forEach(row => { row.innerHTML += row.innerHTML; });
+
+// TOUCH SWIPE on mobile
+let startX = 0;
+document.querySelectorAll('.reviews-row').forEach(row => {
+  row.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+  row.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if(Math.abs(dx) > 30) { row.style.animationPlayState = 'running'; }
+  }, {passive:true});
+});
+
+// Hero image reveal
+window.addEventListener('load', () => {
+  document.querySelectorAll('.aos').forEach(el => {
+    if(!el.closest('#hero')) return;
+    setTimeout(() => el.classList.add('in'), 300);
+  });
+});
+</script>
+</body>
+</html>
